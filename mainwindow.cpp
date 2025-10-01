@@ -119,14 +119,74 @@ void MainWindow::setupUI()
     QGroupBox *battery_group = new QGroupBox("Аккумулятор");
     QVBoxLayout *battery_layout = new QVBoxLayout(battery_group);
 
+    // Визуальный индикатор батареи
+    QWidget *battery_widget = new QWidget();
+    battery_widget->setFixedHeight(60);
+    QVBoxLayout *battery_visual_layout = new QVBoxLayout(battery_widget);
+
+    // Иконка батареи
+    QLabel *battery_icon = new QLabel();
+    battery_icon->setFixedSize(80, 30);
+    battery_icon->setStyleSheet(
+        "border: 2px solid #333;"
+        "border-radius: 4px;"
+        "background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff4444, stop:0.2 #ffaa00, stop:0.5 #ffff00, stop:0.8 #aaff00, stop:1 #44ff44);"
+    );
+
+    // Контакт батареи
+    QLabel *battery_contact = new QLabel();
+    battery_contact->setFixedSize(6, 12);
+    battery_contact->setStyleSheet("background: #333; border-radius: 2px;");
+
+    QHBoxLayout *battery_container = new QHBoxLayout();
+    battery_container->addStretch();
+    battery_container->addWidget(battery_icon);
+    battery_container->addWidget(battery_contact);
+    battery_container->addStretch();
+
+    // Уровень заряда с цветовой индикацией
+    battery_label_ = new QLabel("85%");
+    battery_label_->setAlignment(Qt::AlignCenter);
+    battery_label_->setStyleSheet(
+        "font-size: 18px;"
+        "font-weight: bold;"
+        "color: #44ff44;"
+        "padding: 5px;"
+        "background: #f0f0f0;"
+        "border-radius: 8px;"
+    );
+
+    // Слайдер
     battery_slider_ = new QSlider(Qt::Horizontal);
     battery_slider_->setRange(0, 100);
     battery_slider_->setValue(85);
-    battery_label_ = new QLabel("85%");
-    battery_label_->setAlignment(Qt::AlignCenter);
+    battery_slider_->setStyleSheet(
+        "QSlider::groove:horizontal {"
+        "    border: 1px solid #999;"
+        "    height: 8px;"
+        "    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff4444, stop:0.2 #ffaa00, stop:0.5 #ffff00, stop:0.8 #aaff00, stop:1 #44ff44);"
+        "    border-radius: 4px;"
+        "}"
+        "QSlider::handle:horizontal {"
+        "    background: #fff;"
+        "    border: 2px solid #333;"
+        "    width: 16px;"
+        "    margin: -6px 0;"
+        "    border-radius: 8px;"
+        "}"
+    );
 
+    battery_visual_layout->addLayout(battery_container);
+    battery_visual_layout->addWidget(battery_label_);
+
+    battery_layout->addWidget(battery_widget);
     battery_layout->addWidget(battery_slider_);
-    battery_layout->addWidget(battery_label_);
+
+    // Текстовый статус
+    QLabel *battery_status = new QLabel("Нормальный заряд");
+    battery_status->setAlignment(Qt::AlignCenter);
+    battery_status->setStyleSheet("color: #666; font-style: italic;");
+    battery_layout->addWidget(battery_status);
 
     // 5. Группа LED управления
     QGroupBox *led_group = new QGroupBox("Светодиодная лента");
